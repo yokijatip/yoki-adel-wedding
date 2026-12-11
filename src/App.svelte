@@ -45,7 +45,7 @@
 {/if}
 
 <Ornaments corners={false} count={10} />
-<MusicPlayer src="/music/lagu.mp3" visible={opened} />
+<MusicPlayer src="/song/Evan Jacobson - Sparks (Instrumental).mp3" startAt={7} visible={opened} />
 
 <main class="page" aria-hidden={!opened}>
   {#if opened}

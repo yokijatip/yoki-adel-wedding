@@ -1,14 +1,24 @@
 <script lang="ts">
   import { onMount } from 'svelte'
-  import { music, registerAudio, toggleMusic, pauseMusic, startMusic } from './music.svelte'
+  import { music, registerAudio, toggleMusic, pauseMusic, startMusic, seekToStart } from './music.svelte'
 
-  let { src = '/music/lagu.mp3', visible = true }: { src?: string; visible?: boolean } = $props()
+  // startAt = detik awal lagu (juga dipakai saat lagu mengulang)
+  let {
+    src = '/music/lagu.mp3',
+    startAt = 0,
+    visible = true,
+  }: { src?: string; startAt?: number; visible?: boolean } = $props()
 
   let audioEl: HTMLAudioElement
   let resumeOnReturn = false
 
+  function onEnded() {
+    seekToStart()
+    audioEl.play().catch(() => {})
+  }
+
   onMount(() => {
-    registerAudio(audioEl)
+    registerAudio(audioEl, startAt)
     // Pause when the tab is hidden (saves battery on phones), resume on return.
     const onVis = () => {
       if (document.hidden) {
@@ -26,7 +36,7 @@
   })
 </script>
 
-<audio bind:this={audioEl} {src} loop preload="auto"></audio>
+<audio bind:this={audioEl} src={encodeURI(src)} onended={onEnded} preload="auto"></audio>
 
 {#if visible}
   <button

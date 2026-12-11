@@ -5,14 +5,32 @@
 export const music = $state({ playing: false, ready: false })
 
 let audio: HTMLAudioElement | null = null
+let startAt = 0
+let seeked = false
 
-export function registerAudio(el: HTMLAudioElement | null) {
+export function registerAudio(el: HTMLAudioElement | null, from = 0) {
   audio = el
+  startAt = from
+  seeked = false
   music.ready = !!el
+}
+
+// Lompat ke detik startAt: saat pertama diputar dan saat mengulang.
+export function seekToStart() {
+  if (!audio || !startAt) return
+  const go = () => {
+    if (audio) audio.currentTime = startAt
+  }
+  if (audio.readyState >= 1) go()
+  else audio.addEventListener('loadedmetadata', go, { once: true })
 }
 
 export async function startMusic() {
   if (!audio) return
+  if (!seeked) {
+    seeked = true
+    seekToStart()
+  }
   try {
     await audio.play()
     music.playing = true
