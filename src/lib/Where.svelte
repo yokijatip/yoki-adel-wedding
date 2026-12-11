@@ -38,17 +38,37 @@
       </g>
     </svg>
 
-    <div class="venue" use:reveal={{ from: 'zoom', delay: 300 }}>
+    <a
+      class="venue"
+      href={wedding.where.maps}
+      target="_blank"
+      rel="noreferrer"
+      aria-label="Buka peta {wedding.where.venue}"
+      use:reveal={{ from: 'zoom', delay: 300 }}
+    >
       {#if wedding.where.photo}
         <img src={wedding.where.photo} alt="Foto {wedding.where.venue}" loading="lazy" />
       {:else}
-        <div class="ph">Foto gedung</div>
+        <!-- Stempel ajakan: teks berputar mengelilingi pin, seluruh lingkaran = tautan peta -->
+        <svg class="stamp" viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <path id="ring" d="M100 100 m-76 0 a76 76 0 1 1 152 0 a76 76 0 1 1 -152 0" />
+          </defs>
+          <g class="spin">
+            <text>
+              <textPath href="#ring" textLength="470" lengthAdjust="spacing">
+                Buka peta • Ketuk di sini • Buka peta • Ketuk di sini •
+              </textPath>
+            </text>
+          </g>
+          <circle class="dash" cx="100" cy="100" r="54" />
+          <g class="pin2" transform="translate(100 118) scale(1.35)">
+            <path d="M0 0 C-14 -18 -14 -34 0 -34 C14 -34 14 -18 0 0 Z" />
+            <circle cx="0" cy="-23" r="5" />
+          </g>
+        </svg>
       {/if}
-    </div>
-  </div>
-
-  <div class="center" use:reveal>
-    <a class="btn" href={wedding.where.maps} target="_blank" rel="noreferrer">Buka peta</a>
+    </a>
   </div>
 </section>
 
@@ -122,6 +142,9 @@
     animation: drop 2.4s ease-in-out infinite;
   }
   .venue {
+    display: block;
+    cursor: pointer;
+    transition: scale 0.2s ease;
     position: absolute;
     right: 6%;
     bottom: -8%;
@@ -133,19 +156,51 @@
     box-shadow: 0 16px 30px -16px rgba(0, 0, 0, 0.6);
     background: var(--cream);
   }
+  .venue:hover {
+    scale: 1.05;
+  }
+  .venue:focus-visible {
+    outline: 3px solid var(--mahogany);
+    outline-offset: 3px;
+  }
   .venue img {
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-  .ph {
+  .stamp {
+    display: block;
+    width: 100%;
     height: 100%;
-    display: grid;
-    place-items: center;
+  }
+  .spin {
+    transform-origin: 100px 100px;
+    animation: spin 22s linear infinite;
+  }
+  .stamp text {
     font-family: var(--hand);
-    font-weight: 600;
-    color: var(--mahogany);
-    background: repeating-linear-gradient(45deg, transparent 0 12px, rgba(110, 44, 32, 0.07) 12px 24px);
+    font-weight: 700;
+    font-size: 17px;
+    fill: var(--mahogany);
+  }
+  .dash {
+    fill: none;
+    stroke: var(--mahogany);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 5;
+    opacity: 0.5;
+  }
+  .pin2 path {
+    fill: var(--mahogany);
+  }
+  .pin2 circle {
+    fill: var(--cream);
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .spin { animation: none; }
   }
   @keyframes march {
     to { stroke-dashoffset: -12; }
