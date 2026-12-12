@@ -5,9 +5,9 @@ export const wedding = {
     nick: 'Yoki',
     full: 'Yoki Jati Perkasa',
     title: 'S.Kom.',
-    father: '',
+    father: 'Ir. Suprijadi',
     mother: 'Lilis Sumirat',
-    parents: 'Putra dari Ibu Lilis Sumirat',
+    parents: 'Putra dari Bapak Ir. Suprijadi & Ibu Lilis Sumirat',
   },
   bride: {
     nick: 'Adel',
